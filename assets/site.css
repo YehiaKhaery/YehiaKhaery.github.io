@@ -25,11 +25,12 @@ h4{font-weight:600;font-size:17px;line-height:1.4;color:var(--navy);margin-botto
 @media(min-width:1311px){.top .in{padding:0 calc((100vw - 1180px)/2)}}
 .top a{color:#dbe6f7;text-decoration:none;font-size:16px;min-height:44px;display:inline-flex;align-items:center}
 .top a:hover,.top a[aria-current]{color:#fff;text-decoration:underline;text-decoration-color:var(--sky);text-decoration-thickness:2px;text-underline-offset:8px}
+.top a{white-space:nowrap}
 .top .brand{font-weight:600;font-size:18px;color:#fff;margin-right:auto}
 .top nav{display:flex;align-items:center;gap:26px}
 .top .get{border:1px solid var(--sky);border-radius:4px;padding:0 16px;color:#fff}
 .menu{display:none;background:none;border:1px solid #4b6690;border-radius:4px;color:#fff;font:600 16px Plex,Arial,sans-serif;min-height:44px;padding:0 16px;cursor:pointer}
-@media(max-width:1080px){.js .menu{display:block}
+@media(max-width:1240px){.js .menu{display:block}
 .js .top nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--navy);flex-direction:column;align-items:stretch;gap:0;padding:8px max(5vw,20px) 20px;border-bottom:1px solid #26406a}
 .js .top nav.open{display:flex}.js .top nav a{min-height:52px;font-size:18px;border-bottom:1px solid #26406a}.js .top nav .get{margin-top:16px;justify-content:center;border:1px solid var(--sky)}
 html:not(.js) .top .in{flex-wrap:wrap}html:not(.js) .top nav{flex-wrap:wrap}}
