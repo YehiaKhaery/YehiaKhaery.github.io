@@ -30,17 +30,24 @@
   show(0); fromHash(); addEventListener('hashchange', fromHash);
 
   // Selecting a component highlights it in the diagram and in the list. Selecting it again clears it.
+  // If its match is out of view, as on a phone, the page scrolls to it.
+  const reveal = el => {
+    const { top, bottom } = el.getBoundingClientRect(), head = 90;
+    if (top < head || bottom - top > innerHeight - head) scrollTo(0, scrollY + top - head);
+    else if (bottom > innerHeight) scrollTo(0, scrollY + bottom - innerHeight + 24);
+  };
   panels.forEach(panel => {
     const parts = $('[data-c]', panel);
-    const select = id => {
+    const select = (id, from) => {
       const clear = parts.some(e => e.dataset.c === id && e.classList.contains('on'));
       parts.forEach(e => {
         const on = !clear && e.dataset.c === id;
         e.classList.toggle('on', on);
         e.querySelector('button')?.setAttribute('aria-pressed', on);
       });
+      if (!clear) reveal(parts.find(e => e.dataset.c === id && e !== from));
     };
-    parts.forEach(e => (e.querySelector('button') || e).addEventListener('click', () => select(e.dataset.c)));
+    parts.forEach(e => (e.querySelector('button') || e).addEventListener('click', () => select(e.dataset.c, e)));
   });
 
   const links = $('#nav a[href^="#"]');
