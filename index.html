@@ -243,14 +243,14 @@
 </div></div>
 <div class="arch" id="arch-openshift">
 <h3>OpenShift / Kubernetes deployment architecture</h3>
-<div class="look"><figure><svg class="dia" viewBox="0 0 380 500" role="img" aria-label="A pipeline builds, tests and scans a container image, then deploys it across a security boundary to a container platform. HTTPS traffic enters through a route and service to several pods. Health probes restart failed pods. Pods call backends over SOAP and SQL, send messages over MQ, and publish logs and metrics.">
-<rect class="z" x="0.5" y="0.5" width="379" height="83" rx="6"/><text class="l" x="12" y="22">CI/CD pipeline</text>
-<rect class="n" x="12" y="34" width="104" height="38" rx="4"/><text x="64" y="58">Source</text>
-<rect class="n" x="138" y="34" width="104" height="38" rx="4"/><text x="190" y="58">Build, test</text>
-<rect class="n" x="264" y="34" width="104" height="38" rx="4"/><text x="316" y="58">Image</text>
+<div class="look"><figure><svg class="dia" viewBox="0 0 380 500" role="img" aria-label="A pipeline builds and tests a container image and updates the deployment configuration in Git. Argo CD syncs the platform with Git across a security boundary. HTTPS traffic enters through a route and service to several pods. Health probes restart failed pods. Pods call backends over SOAP and SQL and send messages over MQ, and Prometheus collects metrics from them.">
+<rect class="z" x="0.5" y="0.5" width="379" height="83" rx="6"/><text class="l" x="12" y="22">CI/CD and GitOps</text>
+<rect class="n" x="12" y="34" width="104" height="38" rx="4"/><text x="64" y="58">Build, test</text>
+<rect class="n" x="138" y="34" width="104" height="38" rx="4"/><text x="190" y="58">Git config</text>
+<rect class="n" x="264" y="34" width="104" height="38" rx="4"/><text x="316" y="58">Argo CD</text>
 <path class="a " d="M116 53L137 53" marker-end="url(#ah)"/>
 <path class="a " d="M242 53L263 53" marker-end="url(#ah)"/>
-<path class="a as" d="M68 84L68 136" marker-end="url(#ah)"/>
+<path class="a as" d="M316 84L316 136" marker-end="url(#ah)"/>
 <rect class="zk" x="0.5" y="138.5" width="379" height="289" rx="6"/><text class="l w" x="12" y="160">OpenShift / Kubernetes</text>
 <rect class="b" x="12" y="172" width="356" height="38" rx="4"/><text class="w" x="190" y="196">Route and service (HTTPS)</text>
 <path class="a  k" d="M68 210L68 230" marker-end="url(#ahk)"/>
@@ -266,22 +266,22 @@
 <path class="a er k" d="M251 374L251 300L216 300L216 288" marker-end="url(#ahrk)"/>
 <path class="a " d="M50 430L50 452" marker-end="url(#ah)" marker-start="url(#ah)"/>
 <path class="a as" d="M140 428L140 452" marker-end="url(#ah)"/>
-<path class="a as" d="M289 428L289 452" marker-end="url(#ah)"/>
+<path class="a " d="M289 452L289 430" marker-end="url(#ah)"/>
 <rect class="n" x="0" y="454" width="182" height="44" rx="4"/><text x="91" y="481">Backend systems</text>
-<rect class="n" x="198" y="454" width="182" height="44" rx="4"/><text x="289" y="481">Logs and metrics</text>
-<text class="p " x="80" y="99">Deploy image</text>
+<rect class="n" x="198" y="454" width="182" height="44" rx="4"/><text x="289" y="481">Prometheus metrics</text>
+<text class="p  e" x="304" y="99">Sync from Git</text>
 <text class="p erk e" x="243" y="363">Restart failed pod</text>
 <text class="p " x="58" y="444">SOAP, SQL</text>
 <text class="p " x="148" y="444">MQ</text>
-<text class="p " x="297" y="444">HTTPS</text>
+<text class="p " x="297" y="444">Scrape</text>
 <path class="sb" d="M0 113H380"/><text class="p sbt" x="80" y="129">Security boundary: image scan, RBAC</text>
-<rect class="hit" fill="none" pointer-events="all" data-c="0" x="1.5" y="1.5" width="377" height="81" rx="6"/><rect class="hit" fill="none" pointer-events="all" data-c="1" x="1.5" y="105.5" width="377" height="28" rx="6"/><rect class="hit" fill="none" pointer-events="all" data-c="2" x="13.5" y="173.5" width="353" height="35" rx="6"/><rect class="hit" fill="none" pointer-events="all" data-c="3" x="9.5" y="229.5" width="361" height="59" rx="6"/><rect class="hit" fill="none" pointer-events="all" data-c="4" x="9.5" y="305.5" width="361" height="109" rx="6"/><rect class="hit" fill="none" pointer-events="all" data-c="5" x="1.5" y="455.5" width="377" height="41" rx="6"/></svg></figure><ul class="leg"><li><svg viewBox="0 0 34 10" aria-hidden="true"><path class="a" d="M1 5H33"/></svg>Synchronous</li><li><svg viewBox="0 0 34 10" aria-hidden="true"><path class="a as" d="M1 5H33"/></svg>Asynchronous</li><li><svg viewBox="0 0 34 10" aria-hidden="true"><path class="a er" d="M1 5H33"/></svg>Retry or error</li><li><svg viewBox="0 0 34 10" aria-hidden="true"><path class="sb" d="M1 5H33"/></svg>Security boundary</li></ul><h4>Components</h4><p class="tip">Select a component to find it in the diagram.</p><ul class="comps"><li data-c="0"><button type="button" aria-pressed="false">CI/CD pipeline</button><p>Builds, tests and publishes one image for every environment.</p></li><li data-c="1"><button type="button" aria-pressed="false">Security boundary</button><p>Only scanned images and authorized changes reach the platform.</p></li><li data-c="2"><button type="button" aria-pressed="false">Route and service</button><p>Receives traffic and spreads it across healthy pods.</p></li><li data-c="3"><button type="button" aria-pressed="false">Pods</button><p>Identical copies of the integration server, so one failure does not stop the service.</p></li><li data-c="4"><button type="button" aria-pressed="false">Platform services</button><p>Configuration, secrets, scaling and updates. Health probes restart failed pods.</p></li><li data-c="5"><button type="button" aria-pressed="false">Backends and monitoring</button><p>Systems the service calls, and the logs and metrics that show its health.</p></li></ul></div>
+<rect class="hit" fill="none" pointer-events="all" data-c="0" x="1.5" y="1.5" width="377" height="81" rx="6"/><rect class="hit" fill="none" pointer-events="all" data-c="1" x="1.5" y="105.5" width="377" height="28" rx="6"/><rect class="hit" fill="none" pointer-events="all" data-c="2" x="13.5" y="173.5" width="353" height="35" rx="6"/><rect class="hit" fill="none" pointer-events="all" data-c="3" x="9.5" y="229.5" width="361" height="59" rx="6"/><rect class="hit" fill="none" pointer-events="all" data-c="4" x="9.5" y="305.5" width="361" height="109" rx="6"/><rect class="hit" fill="none" pointer-events="all" data-c="5" x="1.5" y="455.5" width="377" height="41" rx="6"/></svg></figure><ul class="leg"><li><svg viewBox="0 0 34 10" aria-hidden="true"><path class="a" d="M1 5H33"/></svg>Synchronous</li><li><svg viewBox="0 0 34 10" aria-hidden="true"><path class="a as" d="M1 5H33"/></svg>Asynchronous</li><li><svg viewBox="0 0 34 10" aria-hidden="true"><path class="a er" d="M1 5H33"/></svg>Retry or error</li><li><svg viewBox="0 0 34 10" aria-hidden="true"><path class="sb" d="M1 5H33"/></svg>Security boundary</li></ul><h4>Components</h4><p class="tip">Select a component to find it in the diagram.</p><ul class="comps"><li data-c="0"><button type="button" aria-pressed="false">CI/CD and GitOps</button><p>The pipeline builds and tests one image. Argo CD keeps each environment in sync with the configuration in Git.</p></li><li data-c="1"><button type="button" aria-pressed="false">Security boundary</button><p>Only scanned images and authorized changes reach the platform.</p></li><li data-c="2"><button type="button" aria-pressed="false">Route and service</button><p>Receives traffic and spreads it across healthy pods.</p></li><li data-c="3"><button type="button" aria-pressed="false">Pods</button><p>Identical copies of the integration server, so one failure does not stop the service.</p></li><li data-c="4"><button type="button" aria-pressed="false">Platform services</button><p>Configuration, secrets, scaling and updates. Health probes restart failed pods.</p></li><li data-c="5"><button type="button" aria-pressed="false">Backends and monitoring</button><p>Systems the service calls, and Prometheus, which collects the metrics that show its health.</p></li></ul></div>
 <div>
 <h4>Business context</h4><p>Integration servers installed by hand are slow to release and hard to keep identical. Containers make each environment repeatable.</p>
-<h4>Integration flow</h4><ol><li>A code change starts the pipeline.</li><li>The pipeline builds, tests and stores a container image.</li><li>The same image is deployed to each environment.</li><li>The platform balances traffic, checks health and replaces failed pods.</li></ol>
-<h4>Technologies</h4><p>OpenShift, Kubernetes, Docker, Helm, Jenkins, Azure DevOps, IBM App Connect Enterprise</p>
+<h4>Integration flow</h4><ol><li>The pipeline builds, tests and stores a container image.</li><li>It updates the deployment configuration in a Git repository.</li><li>Argo CD detects the change and syncs the platform to match Git.</li><li>The platform balances traffic and replaces failed pods, while Prometheus collects metrics.</li></ol>
+<h4>Technologies</h4><p>OpenShift, Kubernetes, Docker, Helm, Jenkins, Azure DevOps, Argo CD (GitOps), Prometheus, IBM App Connect Enterprise</p>
 <div class="mine"><h4>My responsibilities</h4><p>I helped move integration services to Docker, OpenShift and Kubernetes and built Jenkins CI/CD pipelines. I now support ACE on OpenShift with Azure DevOps.</p></div>
-<div class="two"><div><h4>Architectural considerations</h4><ul><li>Configuration and secrets kept outside the image</li><li>Resource limits and health probes</li><li>Rollback planned for every release</li></ul></div><div><h4>Design benefits</h4><ul><li>Consistent environments</li><li>Less manual deployment effort</li></ul></div></div>
+<div class="two"><div><h4>Architectural considerations</h4><ul><li>Git as the single source of truth for each environment</li><li>Configuration and secrets kept outside the image</li><li>Resource limits, health probes and metrics</li></ul></div><div><h4>Design benefits</h4><ul><li>Consistent environments</li><li>Every change traceable in Git and easy to roll back</li></ul></div></div>
 </div></div>
 <div class="arch" id="arch-payments">
 <h3>Banking payment integration architecture</h3>
